@@ -1,19 +1,19 @@
 <div align="center">
 
-# 📰 Who Gets Disrupted by AI?
-### An end-to-end NLP pipeline on AI news: from 200K scraped articles to industry-level sentiment
+# Who Gets Disrupted by AI?
+### An end-to-end NLP pipeline on AI news: from 200K scraped articles to industry-level sentimen
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![spaCy](https://img.shields.io/badge/spaCy-NER-09A3D5?logo=spacy&logoColor=white)
 ![LDA](https://img.shields.io/badge/LDA-scikit--learn_+_Gensim-8A2BE2)
-![Transformers](https://img.shields.io/badge/🤗_Transformers-RoBERTa-FFD21E)
+![Transformers](https://img.shields.io/badge/Transformers-RoBERTa-FFD21E)
 ![Notebooks](https://img.shields.io/badge/Notebooks-6-F37626?logo=jupyter&logoColor=white)
 
 </div>
 
 ---
 
-## 🎯 Research questions
+## Research questions
 
 | # | Question | Answered in |
 |---|---|---|
@@ -21,18 +21,18 @@
 | 2 | **How** will they be impacted (positively or negatively) and through which mechanisms? | Sentiment analysis + technology categories |
 | 3 | **What makes AI adoption succeed or fail?** | Keyword signal analysis on positive / negative sentences |
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-    A[("🌐 Raw news<br/>200,469 articles<br/>2022-01 to 2026-04")] --> B["<b>01 EDA</b><br/>duplicates, language,<br/>length, scraping noise"]
+    A[("Raw news<br/>200,469 articles<br/>2022-01 to 2026-04")] --> B["<b>01 EDA</b><br/>duplicates, language,<br/>length, scraping noise"]
     B --> C["<b>02 Cleaning</b><br/>dedupe + boilerplate<br/>+ quality filter<br/>→ 126,363 articles"]
     C --> D["<b>03 Topic Modeling</b><br/>LDA, K=12<br/>7 industry topics kept<br/>→ 85,496 articles"]
     D --> E["<b>04 Entity Extraction</b><br/>spaCy orgs, persons +<br/>AI technology regex"]
     D --> F["<b>05 Sentiment</b><br/>GPT-4o-mini pre-label →<br/>human review → RoBERTa<br/>→ 689,980 sentences"]
     E --> G["<b>06 Final Analysis</b>"]
     F --> G
-    G --> H(["💡 Industry impact,<br/>mechanisms,<br/>adoption factors"])
+    G --> H(["Industry impact,<br/>mechanisms,<br/>adoption factors"])
 
     style A fill:#eef,stroke:#88a
     style H fill:#efe,stroke:#8a8
@@ -41,18 +41,18 @@ flowchart LR
 
 ![Data funnel](docs/img/funnel.png)
 
-## 🔬 Pipeline step by step
+## Pipeline step by step
 
 | Step | Notebook | What happens | Numbers from the notebook |
 |---|---|---|---|
-| 1️⃣ | [`01_eda.ipynb`](notebooks/01_eda.ipynb) | Profile the raw corpus | 200,469 articles · 100% English · 2022-01-01 to 2026-04-29 · scraping noise found |
-| 2️⃣ | [`02_cleaning.ipynb`](notebooks/02_cleaning.ipynb) | Build a clean article-level dataset | 200,469 → 166,827 (title dedupe, −33,642) → 127,880 (quality filter, −38,947) → **126,363** (text dedupe, −1,517). 37% removed in total |
-| 3️⃣ | [`03_topic_modeling_lda.ipynb`](notebooks/03_topic_modeling_lda.ipynb) | Discover themes with LDA | Scanned K = 10 to 20 (perplexity + coherence), chose **K = 12** after manual review · 2 rounds of stopword tuning (400 stopwords) · 7 of 12 topics kept = **85,496** articles |
-| 4️⃣ | [`04_entity_extraction.ipynb`](notebooks/04_entity_extraction.ipynb) | Find who and what | spaCy `en_core_web_lg` on the first 1,500 characters of each article · 6 AI technology categories by regex |
-| 5️⃣ | [`05_sentiment_analysis.ipynb`](notebooks/05_sentiment_analysis.ipynb) | Sentiment on AI-impact sentences | 2,792,591 sentences → **689,980** AI-impact sentences · RoBERTa trained on 2,000 labelled sentences |
-| 6️⃣ | [`06_final_analysis.ipynb`](notebooks/06_final_analysis.ipynb) | Combine and answer the questions | Industry exposure from article volume and sentiment intensity; success / failure keyword signals |
+| 1 | [`01_eda.ipynb`](notebooks/01_eda.ipynb) | Profile the raw corpus | 200,469 articles · 100% English · 2022-01-01 to 2026-04-29 · scraping noise found |
+| 2 | [`02_cleaning.ipynb`](notebooks/02_cleaning.ipynb) | Build a clean article-level dataset | 200,469 → 166,827 (title dedupe, −33,642) → 127,880 (quality filter, −38,947) → **126,363** (text dedupe, −1,517). 37% removed in total |
+| 3 | [`03_topic_modeling_lda.ipynb`](notebooks/03_topic_modeling_lda.ipynb) | Discover themes with LDA | Scanned K = 10 to 20 (perplexity + coherence), chose **K = 12** after manual review · 2 rounds of stopword tuning (400 stopwords) · 7 of 12 topics kept = **85,496** articles |
+| 4 | [`04_entity_extraction.ipynb`](notebooks/04_entity_extraction.ipynb) | Find who and what | spaCy `en_core_web_lg` on the first 1,500 characters of each article · 6 AI technology categories by regex |
+| 5 | [`05_sentiment_analysis.ipynb`](notebooks/05_sentiment_analysis.ipynb) | Sentiment on AI-impact sentences | 2,792,591 sentences → **689,980** AI-impact sentences · RoBERTa trained on 2,000 labelled sentences |
+| 6 | [`06_final_analysis.ipynb`](notebooks/06_final_analysis.ipynb) | Combine and answer the questions | Industry exposure from article volume and sentiment intensity; success / failure keyword signals |
 
-## 🤖 Sentiment model (RoBERTa)
+## Sentiment model (RoBERTa)
 
 - **Labels:** 2,000 sentences pre-labelled with GPT-4o-mini, then **reviewed and corrected by a human annotator**: 964 positive, 801 uncertain / mixed, 235 negative.
 - **Model:** `roberta-base`, 3 classes, max length 128, 3 epochs. Split 1,400 train / 300 validation / 300 test.
@@ -74,7 +74,7 @@ flowchart LR
 
 > The test set is small (300 sentences, only 36 negative), so the per-class numbers, especially for `negative`, are noisy.
 
-## 📊 Sentiment by industry
+## Sentiment by industry
 
 Average over all AI-impact sentences predicted by the model. Net sentiment = average positive − average negative.
 
@@ -88,7 +88,7 @@ Average over all AI-impact sentences predicted by the model. Net sentiment = ave
 | Generative AI & Big Tech | 117,523 | 0.331 | 0.234 | +0.097 |
 | AI Policy & Regulation | 79,169 | 0.205 | 0.310 | **−0.105** |
 
-## 🎤 Final presentation
+## Final presentation
 
 [**Slides (PDF)**](docs/presentation.pdf): the deck I presented for this project, covering the data pipeline, topic model, entity extraction, the RoBERTa sentiment model, answers to the three research questions, limitations and future work.
 
@@ -102,7 +102,7 @@ Average over all AI-impact sentences predicted by the model. Net sentiment = ave
 - **Entity extraction:** organizations normalised to one name (for example Alphabet, Google LLC and DeepMind all map to Google), model names such as GPT and Claude blacklisted, and each organization counted once per article.
 - **AI technology taxonomy (regex):** Automation, Augmentation, Decision Support, Generative AI, Cost Reduction, Workflow Redesign.
 
-## 🏆 Results
+## Results
 
 ![Sentiment by industry](docs/img/industry_sentiment.png)
 
@@ -146,14 +146,14 @@ Same numbers as a table: Share of positive (or negative) sentences that contain 
 
  Net sentiment (positive − negative) of AI coverage was about +0.39 to +0.45 through 2022, fell to its low of **+0.25 in 2023 Q1** when coverage jumped from about 12K to 45K AI-impact sentences a quarter, peaked at **+0.52 in 2024 Q4**, and has declined since to +0.32 in 2026 Q1 (2026 Q2 is a partial quarter, data ends 2026-04-29). Negative sentiment rose from 0.09 (2024 Q4) to 0.18 (2026 Q2). Full table: [`outputs/results_quarterly_sentiment.csv`](outputs/results_quarterly_sentiment.csv).
 
-## 🧭 Conclusions
+## Conclusions
 
 1. **AI is covered mostly as an opportunity, and the regulatory side is where the tension is.** Six of seven industry topics are net positive. Policy & Regulation is the only net negative one, and Generative AI & Big Tech is close to neutral (+0.097).
 2. **Operational mechanisms get the best press.** Cost Reduction, Decision Support and Automation have the largest positive gaps in their industries. Mechanisms tied to generative AI and workflow redesign are received more cautiously.
 3. **Success is described in terms of productivity, failure in terms of rules and trust.** Productivity / efficiency is by far the most common success signal (15.9%). The most common failure signals are regulatory uncertainty, privacy and bias, ahead of job displacement (3.4%).
 4. **The mood is cooling.** After the 2024 Q4 peak, net sentiment has fallen for most quarters and average negative sentiment (0.18 in 2026 Q2, a partial quarter) is the highest of any quarter in the data.
 
-## 💡 Recommendations
+## Recommendations
 
 *These follow from the results above. They are my reading of media coverage, not forecasts of real-world impact.*
 
@@ -162,14 +162,14 @@ Same numbers as a table: Share of positive (or negative) sentences that contain 
 - **For analysts and investors:** treat Policy & Regulation and Generative AI & Big Tech as the sentiment-sensitive segments to monitor, and the recent decline in net sentiment as a signal worth tracking quarter by quarter.
 - **For follow-up work:** replace keyword signals with a trained classifier, add a larger and more balanced test set (especially negative sentences), and clean the organization list before ranking individual companies.
 
-## 🔭 Future work
+## Future work
 
 - **Entity-level topic assignment:** link companies directly to mechanisms, not only to topics, for finer competitive analysis.
 - **Source weighting:** weight sentiment by publisher credibility (a wire service versus a press release) to reduce noise.
 - **Event detection:** anchor sentiment shifts to known AI milestones (the GPT-4 launch, the EU AI Act) for a causal reading.
 - **Industry taxonomy:** map topics to SIC / NAICS codes to connect the findings to economic sector data.
 
-## ⚠️ Limitations
+## Limitations
 
 - Sentiment measures **how the news talks about AI**, not measured business impact.
 - RoBERTa was tested on only 300 sentences (36 negative), with accuracy 0.8167 and macro F1 0.7756. About one third of predicted sentences fall in the *uncertain / mixed* class.
@@ -180,28 +180,28 @@ Same numbers as a table: Share of positive (or negative) sentences that contain 
 - Training labels start from GPT-4o-mini pre-annotation (then human review), so they may carry some of its priors.
 - Article publication date is not the event date, so quarterly trends may lag real industry shifts by weeks or months.
 
-## 🗂️ Topics discovered
+## Topics discovered
 
-LDA found 12 topics. Seven are real industry themes (✅), five are web-scraping noise (🗑️) that I filtered out.
+LDA found 12 topics. Seven are real industry themes (Kept), five are web-scraping noise (Noise) that I filtered out.
 
-| | Topic | Articles |
+| Status | Topic | Articles |
 |---|---|---:|
-| ✅ | Enterprise AI & Cloud Services | 21,438 |
-| ✅ | Generative AI & Big Tech | 14,744 |
-| ✅ | Consumer Tech & AI Applications | 14,246 |
-| ✅ | AI Policy & Regulation | 12,051 |
-| ✅ | AI Investment & Financial Markets | 9,728 |
-| ✅ | Healthcare & Education Research | 9,710 |
-| ✅ | Industry Automation & Robotics | 3,579 |
-| 🗑️ | Local news interface · regional press release · geographic fragments · stock screener pages · date & cookie fragments | 40,867 |
+| Kept | Enterprise AI & Cloud Services | 21,438 |
+| Kept | Generative AI & Big Tech | 14,744 |
+| Kept | Consumer Tech & AI Applications | 14,246 |
+| Kept | AI Policy & Regulation | 12,051 |
+| Kept | AI Investment & Financial Markets | 9,728 |
+| Kept | Healthcare & Education Research | 9,710 |
+| Kept | Industry Automation & Robotics | 3,579 |
+| Noise | Local news interface · regional press release · geographic fragments · stock screener pages · date & cookie fragments | 40,867 |
 
 ![LDA topics](docs/img/topics.png)
 
 Full table with top words per topic: [`outputs/topic_summary.csv`](outputs/topic_summary.csv)
 
-## 📁 Repository structure
+## Repository structure
 
-```text
+```tex
 nlp-ai-impact-news/
 ├── notebooks/
 │   ├── 01_eda.ipynb                  # exploratory data analysis
@@ -224,11 +224,11 @@ nlp-ai-impact-news/
 └── README.md
 ```
 
-## 🧰 Tech stack
+## Tech stack
 
 `pandas` · `numpy` · `scikit-learn` (LDA) · `gensim` (coherence) · `spaCy` · `Hugging Face Transformers + Datasets` · `matplotlib` · `seaborn`
 
-## 📝 Notes
+## Notes
 
 - Notebooks 01 to 05 are saved **with their outputs**. Notebook 06 is saved without outputs, so its charts and key-findings text appear only after you re-run it with the full data.
 - The raw dataset, intermediate parquet files and fine-tuned model weights (about 2.7 GB) are not included.
