@@ -46,7 +46,7 @@ flowchart LR
 | 1️⃣ | [`01_eda.ipynb`](notebooks/01_eda.ipynb) | Profile the raw corpus | 200,469 articles · 100% English · 2022-01-01 to 2026-04-29 · scraping noise found |
 | 2️⃣ | [`02_cleaning.ipynb`](notebooks/02_cleaning.ipynb) | Build a clean article-level dataset | 200,469 → 166,827 (title dedupe, −33,642) → 127,880 (quality filter, −38,947) → **126,363** (text dedupe, −1,517). 37% removed in total |
 | 3️⃣ | [`03_topic_modeling_lda.ipynb`](notebooks/03_topic_modeling_lda.ipynb) | Discover themes with LDA | Scanned K = 10 to 20 (perplexity + coherence), chose **K = 12** after manual review · 2 rounds of stopword tuning (400 stopwords) · 7 of 12 topics kept = **85,496** articles |
-| 4️⃣ | [`04_entity_extraction.ipynb`](notebooks/04_entity_extraction.ipynb) | Find who and what | spaCy `en_core_web_lg` on the first 500 characters of each article · 6 AI technology categories by regex |
+| 4️⃣ | [`04_entity_extraction.ipynb`](notebooks/04_entity_extraction.ipynb) | Find who and what | spaCy `en_core_web_lg` on the first 1,500 characters of each article · 6 AI technology categories by regex |
 | 5️⃣ | [`05_sentiment_analysis.ipynb`](notebooks/05_sentiment_analysis.ipynb) | Sentiment on AI-impact sentences | 2,792,591 sentences → **689,980** AI-impact sentences · RoBERTa trained on 2,000 labelled sentences |
 | 6️⃣ | [`06_final_analysis.ipynb`](notebooks/06_final_analysis.ipynb) | Combine and answer the questions | Industry exposure from article volume and sentiment intensity; success / failure keyword signals |
 
@@ -83,6 +83,18 @@ Average over all AI-impact sentences predicted by the model. Net sentiment = ave
 | AI Investment & Financial Markets | 51,696 | 0.429 | 0.097 | +0.331 |
 | Generative AI & Big Tech | 117,523 | 0.331 | 0.234 | +0.097 |
 | AI Policy & Regulation | 79,169 | 0.205 | 0.310 | **−0.105** |
+
+## 🎤 Final presentation
+
+[**Slides (PDF)**](docs/presentation.pdf): the deck I presented for this project, covering the data pipeline, topic model, entity extraction, the RoBERTa sentiment model, answers to the three research questions, limitations and future work.
+
+**Modeling choices (also in the slides, checked against the notebooks)**
+
+- **LDA:** `CountVectorizer` with 8,000 features, `min_df=30`, `max_df=0.85`; two rounds of stopword removal (generic AI terms first, noise sources second). K was scanned from 10 to 20 on coherence (c_v) and perplexity. I chose K = 12 because going to K = 20 improves coherence by only about 1% while fragmenting the topics.
+- **Sentence selection for sentiment:** sentences are filtered for AI keywords and impact keywords, then ranked with a priority score (AI term, impact term, organization mention, technology mention).
+- **RoBERTa:** `roberta-base` fine-tuned only on my labelled sentences (no pre-fine-tuned sentiment model), 70 / 15 / 15 stratified split, learning rate 2e-5, batch size 16, 3 epochs, best checkpoint kept by macro F1.
+- **Entity extraction:** organizations normalised to one name (for example Alphabet, Google LLC and DeepMind all map to Google), model names such as GPT and Claude blacklisted, and each organization counted once per article.
+- **AI technology taxonomy (regex):** Automation, Augmentation, Decision Support, Generative AI, Cost Reduction, Workflow Redesign.
 
 ## 🏆 Results
 
@@ -132,13 +144,23 @@ Only one industry is net negative: **AI Policy & Regulation** (−0.105). Inside
 - **For analysts and investors:** treat Policy & Regulation and Generative AI & Big Tech as the sentiment-sensitive segments to monitor, and the recent decline in net sentiment as a signal worth tracking quarter by quarter.
 - **For follow-up work:** replace keyword signals with a trained classifier, add a larger and more balanced test set (especially negative sentences), and clean the organization list before ranking individual companies.
 
+## 🔭 Future work
+
+- **Entity-level topic assignment:** link companies directly to mechanisms, not only to topics, for finer competitive analysis.
+- **Source weighting:** weight sentiment by publisher credibility (a wire service versus a press release) to reduce noise.
+- **Event detection:** anchor sentiment shifts to known AI milestones (the GPT-4 launch, the EU AI Act) for a causal reading.
+- **Industry taxonomy:** map topics to SIC / NAICS codes to connect the findings to economic sector data.
+
 ## ⚠️ Limitations
 
 - Sentiment measures **how the news talks about AI**, not measured business impact.
 - RoBERTa was tested on only 300 sentences (36 negative), with accuracy 0.8167 and macro F1 0.7756. About one third of predicted sentences fall in the *uncertain / mixed* class.
 - Success and failure signals are **keyword matches** (for example, `regulat` appears on the failure side, `regulation` on the success side), so the rates are indicative only.
-- Entity extraction is not clean enough to rank individual companies: NER ran on the first 500 characters and the output still includes page boilerplate. I do not report a company ranking for that reason.
-- Industry topics come from LDA and a manual label step, so topic boundaries are approximate.
+- Entity extraction is not clean enough to rank individual companies: NER ran on the first 1,500 characters and the output still includes page boilerplate. I do not report a company ranking for that reason.
+- Industry topics come from LDA and a manual label step, so topic boundaries are approximate (for example Automation & Robotics versus Enterprise AI).
+- News coverage skews toward large companies and headline events, so smaller industry players are under-represented.
+- Training labels start from GPT-4o-mini pre-annotation (then human review), so they may carry some of its priors.
+- Article publication date is not the event date, so quarterly trends may lag real industry shifts by weeks or months.
 
 ## 🗂️ Topics discovered
 
@@ -168,6 +190,8 @@ nlp-ai-impact-news/
 │   ├── 04_entity_extraction.ipynb    # organizations, persons, AI technology categories
 │   ├── 05_sentiment_analysis.ipynb   # RoBERTa sentiment, topic / entity / time views
 │   └── 06_final_analysis.ipynb       # final answers and summary dashboard (code only)
+├── docs/
+│   └── presentation.pdf              # final project slides
 ├── outputs/
 │   ├── topic_summary.csv             # topic labels, sizes, top words
 │   ├── results_topic_mechanism.csv   # industry x AI mechanism sentiment (42 pairs)
