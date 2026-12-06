@@ -202,7 +202,7 @@ Full table with top words per topic: [`outputs/topic_summary.csv`](outputs/topic
 ## Repository structure
 
 ```text
-nlp-ai-impact-news/
+NLP-AI-Impact-News/
 ├── notebooks/
 │   ├── 01_eda.ipynb                  # exploratory data analysis
 │   ├── 02_cleaning.ipynb             # cleaning and filtering
