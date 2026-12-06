@@ -1,0 +1,43 @@
+topic_label,tech,avg_positive,avg_negative,n_sentences,sentiment_gap
+AI Investment & Financial Markets,Augmentation,0.4652,0.0994,362,0.3658
+AI Investment & Financial Markets,Automation,0.557,0.073,2758,0.484
+AI Investment & Financial Markets,Cost Reduction,0.5803,0.1001,232,0.4802
+AI Investment & Financial Markets,Decision Support,0.5692,0.0598,607,0.5094
+AI Investment & Financial Markets,Generative AI,0.4962,0.0759,3526,0.4203
+AI Investment & Financial Markets,Workflow Redesign,0.4716,0.1234,2202,0.3483
+AI Policy & Regulation,Augmentation,0.2615,0.2861,590,-0.0245
+AI Policy & Regulation,Automation,0.2677,0.2602,2992,0.0076
+AI Policy & Regulation,Cost Reduction,0.3746,0.1558,108,0.2187
+AI Policy & Regulation,Decision Support,0.3655,0.2039,199,0.1617
+AI Policy & Regulation,Generative AI,0.234,0.2751,6592,-0.0411
+AI Policy & Regulation,Workflow Redesign,0.2188,0.3552,1466,-0.1364
+Consumer Tech & AI Applications,Augmentation,0.5679,0.0608,10449,0.5071
+Consumer Tech & AI Applications,Automation,0.7098,0.0456,6174,0.6642
+Consumer Tech & AI Applications,Cost Reduction,0.6358,0.0587,93,0.5771
+Consumer Tech & AI Applications,Decision Support,0.472,0.0612,221,0.4108
+Consumer Tech & AI Applications,Generative AI,0.571,0.0732,22016,0.4977
+Consumer Tech & AI Applications,Workflow Redesign,0.5352,0.0829,3798,0.4522
+Enterprise AI & Cloud Services,Augmentation,0.7096,0.0596,12148,0.65
+Enterprise AI & Cloud Services,Automation,0.6978,0.0677,53254,0.6301
+Enterprise AI & Cloud Services,Cost Reduction,0.7778,0.0465,4580,0.7313
+Enterprise AI & Cloud Services,Decision Support,0.7382,0.0557,5232,0.6826
+Enterprise AI & Cloud Services,Generative AI,0.6802,0.0682,62416,0.6121
+Enterprise AI & Cloud Services,Workflow Redesign,0.6485,0.0887,43513,0.5598
+Generative AI & Big Tech,Augmentation,0.4353,0.1682,4431,0.2672
+Generative AI & Big Tech,Automation,0.3904,0.2064,5720,0.184
+Generative AI & Big Tech,Cost Reduction,0.3976,0.1609,262,0.2367
+Generative AI & Big Tech,Decision Support,0.3469,0.2044,307,0.1425
+Generative AI & Big Tech,Generative AI,0.3863,0.1921,34650,0.1943
+Generative AI & Big Tech,Workflow Redesign,0.3515,0.2563,7353,0.0952
+Healthcare & Education Research,Augmentation,0.5241,0.1217,1688,0.4024
+Healthcare & Education Research,Automation,0.5072,0.14,7062,0.3673
+Healthcare & Education Research,Cost Reduction,0.6371,0.1027,232,0.5343
+Healthcare & Education Research,Decision Support,0.6248,0.0836,1666,0.5412
+Healthcare & Education Research,Generative AI,0.4599,0.1389,14504,0.3209
+Healthcare & Education Research,Workflow Redesign,0.513,0.1208,1755,0.3922
+Industry Automation & Robotics,Augmentation,0.8428,0.019,564,0.8238
+Industry Automation & Robotics,Automation,0.7602,0.0394,35073,0.7208
+Industry Automation & Robotics,Cost Reduction,0.7894,0.038,59,0.7515
+Industry Automation & Robotics,Decision Support,0.8842,0.0197,80,0.8645
+Industry Automation & Robotics,Generative AI,0.8355,0.0258,2795,0.8097
+Industry Automation & Robotics,Workflow Redesign,0.773,0.0331,1881,0.7399

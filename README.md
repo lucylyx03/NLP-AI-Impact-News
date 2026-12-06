@@ -84,6 +84,62 @@ Average over all AI-impact sentences predicted by the model. Net sentiment = ave
 | Generative AI & Big Tech | 117,523 | 0.331 | 0.234 | +0.097 |
 | AI Policy & Regulation | 79,169 | 0.205 | 0.310 | **−0.105** |
 
+## 🏆 Results
+
+*Sentence-level numbers come from the RoBERTa predictions on 690K AI-impact sentences. The three CSVs in [`outputs/`](outputs/) were recomputed from the saved predictions with [`scripts/compute_results.py`](scripts/compute_results.py).*
+
+**1. Which industries?** By coverage, *Enterprise AI & Cloud Services* leads (21,438 articles, 238K AI-impact sentences), followed by *Generative AI & Big Tech* and *Consumer Tech*. *Industry Automation & Robotics* is the smallest topic (3,579 articles) but has the most positive coverage.
+
+**2. How are they impacted?** Coverage is positive overall, but not evenly.
+
+| Industry | Mechanism with the largest sentiment gap | Gap (positive − negative) | Sentences |
+|---|---|---:|---:|
+| Industry Automation & Robotics | Decision Support | +0.865 | 80 |
+| Enterprise AI & Cloud Services | Cost Reduction | +0.731 | 4,580 |
+| Consumer Tech & AI Applications | Automation | +0.664 | 6,174 |
+| Healthcare & Education Research | Decision Support | +0.541 | 1,666 |
+| AI Investment & Financial Markets | Decision Support | +0.509 | 607 |
+| Generative AI & Big Tech | Augmentation | +0.267 | 4,431 |
+| AI Policy & Regulation | Cost Reduction | +0.219 | 108 |
+
+Only one industry is net negative: **AI Policy & Regulation** (−0.105). Inside it, sentences about *Workflow Redesign* are the most negative of all 42 industry × mechanism pairs (gap −0.136, 1,466 sentences), and *Generative AI* is also negative (−0.041, 6,592 sentences). Mechanism pairs with fewer than ~100 sentences should be read with care.
+
+**3. What drives adoption success or failure?** Share of positive (or negative) sentences that contain a keyword signal:
+
+| Success signal (in positive sentences) | Rate | | Failure signal (in negative sentences) | Rate |
+|---|---:|---|---|---:|
+| Productivity / efficiency | 15.9% | | Regulatory uncertainty | 14.2% |
+| Human-AI collaboration | 2.5% | | Privacy / surveillance | 8.2% |
+| Regulatory compliance | 2.4% | | Bias / fairness | 7.3% |
+| Clear ROI / cost savings | 1.2% | | Hallucination / reliability | 5.5% |
+| Data quality / governance | 0.2% | | Job displacement | 3.4% |
+
+**Trend over time.** Net sentiment (positive − negative) of AI coverage was about +0.39 to +0.45 through 2022, fell to its low of **+0.25 in 2023 Q1** when coverage jumped from about 12K to 45K AI-impact sentences a quarter, peaked at **+0.52 in 2024 Q4**, and has declined since to +0.32 in 2026 Q1 (2026 Q2 is a partial quarter, data ends 2026-04-29). Negative sentiment rose from 0.09 (2024 Q4) to 0.18 (2026 Q2). Full table: [`outputs/results_quarterly_sentiment.csv`](outputs/results_quarterly_sentiment.csv).
+
+## 🧭 Conclusions
+
+1. **AI is covered mostly as an opportunity, and the regulatory side is where the tension is.** Six of seven industry topics are net positive. Policy & Regulation is the only net negative one, and Generative AI & Big Tech is close to neutral (+0.097).
+2. **Operational mechanisms get the best press.** Cost Reduction, Decision Support and Automation have the largest positive gaps in their industries. Mechanisms tied to generative AI and workflow redesign are received more cautiously.
+3. **Success is described in terms of productivity, failure in terms of rules and trust.** Productivity / efficiency is by far the most common success signal (15.9%). The most common failure signals are regulatory uncertainty, privacy and bias, ahead of job displacement (3.4%).
+4. **The mood is cooling.** After the 2024 Q4 peak, net sentiment has fallen for most quarters and negative sentiment is at its highest level since the 2023 Q1 surge.
+
+## 💡 Recommendations
+
+*These follow from the results above. They are my reading of media coverage, not forecasts of real-world impact.*
+
+- **For companies adopting AI:** make the case in operational terms (productivity, cost, decision quality), since that is where coverage is most favourable, and put compliance, privacy and bias controls in place early, since those dominate the negative coverage.
+- **For companies in policy-exposed areas:** plan for regulatory uncertainty as the main narrative risk. Clear compliance and human-in-the-loop practices are the success signals that speak directly to it.
+- **For analysts and investors:** treat Policy & Regulation and Generative AI & Big Tech as the sentiment-sensitive segments to monitor, and the recent decline in net sentiment as a signal worth tracking quarter by quarter.
+- **For follow-up work:** replace keyword signals with a trained classifier, add a larger and more balanced test set (especially negative sentences), and clean the organization list before ranking individual companies.
+
+## ⚠️ Limitations
+
+- Sentiment measures **how the news talks about AI**, not measured business impact.
+- RoBERTa was tested on only 300 sentences (36 negative), with accuracy 0.8167 and macro F1 0.7756. About one third of predicted sentences fall in the *uncertain / mixed* class.
+- Success and failure signals are **keyword matches** (for example, `regulat` appears on the failure side, `regulation` on the success side), so the rates are indicative only.
+- Entity extraction is not clean enough to rank individual companies: NER ran on the first 500 characters and the output still includes page boilerplate. I do not report a company ranking for that reason.
+- Industry topics come from LDA and a manual label step, so topic boundaries are approximate.
+
 ## 🗂️ Topics discovered
 
 LDA found 12 topics. Seven are real industry themes (✅), five are web-scraping noise (🗑️) that I filtered out.
@@ -113,7 +169,12 @@ nlp-ai-impact-news/
 │   ├── 05_sentiment_analysis.ipynb   # RoBERTa sentiment, topic / entity / time views
 │   └── 06_final_analysis.ipynb       # final answers and summary dashboard (code only)
 ├── outputs/
-│   └── topic_summary.csv             # topic labels, sizes, top words
+│   ├── topic_summary.csv             # topic labels, sizes, top words
+│   ├── results_topic_mechanism.csv   # industry x AI mechanism sentiment (42 pairs)
+│   ├── results_adoption_factors.csv  # success / failure keyword signal rates
+│   └── results_quarterly_sentiment.csv
+├── scripts/
+│   └── compute_results.py            # recomputes the results CSVs from the sentence-level predictions
 └── README.md
 ```
 

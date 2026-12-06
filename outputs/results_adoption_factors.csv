@@ -1,0 +1,11 @@
+factor,rate,kind
+Productivity / efficiency,0.1592,success
+Human-AI collaboration,0.0254,success
+Regulatory compliance,0.0238,success
+Clear ROI / cost savings,0.0118,success
+Data quality / governance,0.0023,success
+Regulatory uncertainty,0.1417,failure
+Privacy / surveillance,0.0817,failure
+Bias / fairness issues,0.0726,failure
+Hallucination / reliability,0.0548,failure
+Job displacement concerns,0.0341,failure
