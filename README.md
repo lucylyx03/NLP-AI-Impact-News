@@ -39,6 +39,8 @@ flowchart LR
     style G fill:#fff3cd,stroke:#c9a227
 ```
 
+![Data funnel](docs/img/funnel.png)
+
 ## 🔬 Pipeline step by step
 
 | Step | Notebook | What happens | Numbers from the notebook |
@@ -67,6 +69,8 @@ flowchart LR
 | negative | 0.6857 | 0.6667 | 0.6761 | 36 |
 | uncertain / mixed | 0.8173 | 0.7083 | 0.7589 | 120 |
 | positive | 0.8447 | 0.9444 | 0.8918 | 144 |
+
+<p align="center"><img src="docs/img/confusion_matrix.png" width="430" alt="RoBERTa confusion matrix"></p>
 
 > The test set is small (300 sentences, only 36 negative), so the per-class numbers, especially for `negative`, are noisy.
 
@@ -100,11 +104,15 @@ Average over all AI-impact sentences predicted by the model. Net sentiment = ave
 
 ## 🏆 Results
 
+![Sentiment by industry](docs/img/industry_sentiment.png)
+
 *Sentence-level numbers come from the RoBERTa predictions on 690K AI-impact sentences. The three CSVs in [`outputs/`](outputs/) were recomputed from the saved predictions with [`scripts/compute_results.py`](scripts/compute_results.py).*
 
 **1. Which industries?** By coverage, *Enterprise AI & Cloud Services* leads (21,438 articles, 238K AI-impact sentences), followed by *Generative AI & Big Tech* and *Consumer Tech*. *Industry Automation & Robotics* is the smallest topic (3,579 articles) but has the most positive coverage.
 
 **2. How are they impacted?** Coverage is positive overall, but not evenly.
+
+![Mechanism heatmap](docs/img/mechanism_heatmap.png)
 
 | Industry | Mechanism with the largest sentiment gap | Gap (positive − negative) | Sentences |
 |---|---|---:|---:|
@@ -118,7 +126,11 @@ Average over all AI-impact sentences predicted by the model. Net sentiment = ave
 
 Only one industry is net negative: **AI Policy & Regulation** (−0.105). Inside it, sentences about *Workflow Redesign* are the most negative of all 42 industry × mechanism pairs (gap −0.136, 1,466 sentences), and *Generative AI* is also negative (−0.041, 6,592 sentences). Mechanism pairs with fewer than ~100 sentences should be read with care.
 
-**3. What drives adoption success or failure?** Share of positive (or negative) sentences that contain a keyword signal:
+**3. What drives adoption success or failure?**
+
+![Success and failure signals](docs/img/adoption_factors.png)
+
+Same numbers as a table: Share of positive (or negative) sentences that contain a keyword signal:
 
 | Success signal (in positive sentences) | Rate | | Failure signal (in negative sentences) | Rate |
 |---|---:|---|---|---:|
@@ -128,7 +140,11 @@ Only one industry is net negative: **AI Policy & Regulation** (−0.105). Inside
 | Clear ROI / cost savings | 1.2% | | Hallucination / reliability | 5.5% |
 | Data quality / governance | 0.2% | | Job displacement | 3.4% |
 
-**Trend over time.** Net sentiment (positive − negative) of AI coverage was about +0.39 to +0.45 through 2022, fell to its low of **+0.25 in 2023 Q1** when coverage jumped from about 12K to 45K AI-impact sentences a quarter, peaked at **+0.52 in 2024 Q4**, and has declined since to +0.32 in 2026 Q1 (2026 Q2 is a partial quarter, data ends 2026-04-29). Negative sentiment rose from 0.09 (2024 Q4) to 0.18 (2026 Q2). Full table: [`outputs/results_quarterly_sentiment.csv`](outputs/results_quarterly_sentiment.csv).
+**Trend over time.**
+
+![Quarterly sentiment trend](docs/img/quarterly_trend.png)
+
+ Net sentiment (positive − negative) of AI coverage was about +0.39 to +0.45 through 2022, fell to its low of **+0.25 in 2023 Q1** when coverage jumped from about 12K to 45K AI-impact sentences a quarter, peaked at **+0.52 in 2024 Q4**, and has declined since to +0.32 in 2026 Q1 (2026 Q2 is a partial quarter, data ends 2026-04-29). Negative sentiment rose from 0.09 (2024 Q4) to 0.18 (2026 Q2). Full table: [`outputs/results_quarterly_sentiment.csv`](outputs/results_quarterly_sentiment.csv).
 
 ## 🧭 Conclusions
 
@@ -179,6 +195,8 @@ LDA found 12 topics. Seven are real industry themes (✅), five are web-scraping
 | ✅ | Industry Automation & Robotics | 3,579 |
 | 🗑️ | Local news interface · regional press release · geographic fragments · stock screener pages · date & cookie fragments | 40,867 |
 
+![LDA topics](docs/img/topics.png)
+
 Full table with top words per topic: [`outputs/topic_summary.csv`](outputs/topic_summary.csv)
 
 ## 📁 Repository structure
@@ -193,13 +211,15 @@ nlp-ai-impact-news/
 │   ├── 05_sentiment_analysis.ipynb   # RoBERTa sentiment, topic / entity / time views
 │   └── 06_final_analysis.ipynb       # final answers and summary dashboard (code only)
 ├── docs/
-│   └── presentation.pdf              # final project slides
+│   ├── presentation.pdf              # final project slides
+│   └── img/                          # figures used in this README
 ├── outputs/
 │   ├── topic_summary.csv             # topic labels, sizes, top words
 │   ├── results_topic_mechanism.csv   # industry x AI mechanism sentiment (42 pairs)
 │   ├── results_adoption_factors.csv  # success / failure keyword signal rates
 │   └── results_quarterly_sentiment.csv
 ├── scripts/
+│   ├── make_figures.py               # draws the README figures
 │   └── compute_results.py            # recomputes the results CSVs from the sentence-level predictions
 └── README.md
 ```
