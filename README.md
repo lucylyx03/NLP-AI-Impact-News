@@ -121,7 +121,7 @@ Only one industry is net negative: **AI Policy & Regulation** (−0.105). Inside
 1. **AI is covered mostly as an opportunity, and the regulatory side is where the tension is.** Six of seven industry topics are net positive. Policy & Regulation is the only net negative one, and Generative AI & Big Tech is close to neutral (+0.097).
 2. **Operational mechanisms get the best press.** Cost Reduction, Decision Support and Automation have the largest positive gaps in their industries. Mechanisms tied to generative AI and workflow redesign are received more cautiously.
 3. **Success is described in terms of productivity, failure in terms of rules and trust.** Productivity / efficiency is by far the most common success signal (15.9%). The most common failure signals are regulatory uncertainty, privacy and bias, ahead of job displacement (3.4%).
-4. **The mood is cooling.** After the 2024 Q4 peak, net sentiment has fallen for most quarters and negative sentiment is at its highest level since the 2023 Q1 surge.
+4. **The mood is cooling.** After the 2024 Q4 peak, net sentiment has fallen for most quarters and average negative sentiment (0.18 in 2026 Q2, a partial quarter) is the highest of any quarter in the data.
 
 ## 💡 Recommendations
 
