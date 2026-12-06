@@ -1,7 +1,7 @@
 <div align="center">
 
 # Who Gets Disrupted by AI?
-### An end-to-end NLP pipeline on AI news: from 200K scraped articles to industry-level sentimen
+### An end-to-end NLP pipeline on AI news: from 200K scraped articles to industry-level sentiment
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![spaCy](https://img.shields.io/badge/spaCy-NER-09A3D5?logo=spacy&logoColor=white)
@@ -201,7 +201,7 @@ Full table with top words per topic: [`outputs/topic_summary.csv`](outputs/topic
 
 ## Repository structure
 
-```tex
+```text
 nlp-ai-impact-news/
 ├── notebooks/
 │   ├── 01_eda.ipynb                  # exploratory data analysis
