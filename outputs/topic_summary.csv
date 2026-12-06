@@ -1,0 +1,13 @@
+topic_id,topic_label,topic_keep,doc_count,top_words,macro_topic
+0,Enterprise AI & Cloud Services,1,21438,"digital, cloud, security, industry, management, solutions, customer, development, generative, services, innovation, enterprise",Enterprise
+5,Noise / Local News Interface,0,18056,"news, day, file, public, share, school, contact, home, stories, report, week, team",
+10,Generative AI & Big Tech,1,14744,"openai, chatgpt, microsoft, google, news, chatbot, ceo, musk, meta, altman, search, gpt",AI Applications
+4,Consumer Tech & AI Applications,1,14246,"google, best, apple, news, features, users, pro, search, image, content, reviews, samsung",Consumer Tech
+3,Noise / Regional Press Release,0,13055,"news, global, press, research, market, africa, asia, share, energy, uae, economic, europe",
+7,AI Policy & Regulation,1,12051,"public, news, law, government, media, radio, trump, support, search, legal, npr, state",Policy & Society
+11,AI Investment & Financial Markets,1,9728,"market, price, stock, billion, growth, share, nvidia, stocks, report, shares, trading, million",Finance
+2,Healthcare & Education Research,1,9710,"learning, health, human, research, machine, science, students, university, medical, news, study, education",Healthcare & Education
+6,Noise / Geographic & Media Fragments,0,4424,"industry, news, bahamas, media, state, united, guinea, press, islands, virginia, carolina, dakota",
+9,Industry Automation & Robotics,1,3579,"services, products, news, consumer, overviewview, policy, health, general, industry, ment, transportation, public",Automation & Industry
+8,Noise / Stock Screener Pages,0,3402,"nasdaq, market, add, quotes, symbols, stocks, stock, markets, solutions, symbol, watchlist, search",
+1,Noise / Date & Cookie Fragments,0,1930,"march, april, january, february, november, december, october, july, september, august, june, cookie",

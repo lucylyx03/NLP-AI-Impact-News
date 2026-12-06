@@ -1,0 +1,7 @@
+.DS_Store
+*.parquet
+*.safetensors
+*.pt
+checkpoint-*/
+sentiment_model_roberta/
+roberta_ai_impact_sentiment/
