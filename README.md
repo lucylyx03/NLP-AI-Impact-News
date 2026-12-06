@@ -88,6 +88,8 @@ Average over all AI-impact sentences predicted by the model. Net sentiment = ave
 
 [**Slides (PDF)**](docs/presentation.pdf): the deck I presented for this project, covering the data pipeline, topic model, entity extraction, the RoBERTa sentiment model, answers to the three research questions, limitations and future work.
 
+> Some figures on the slides are rounded or approximate. Where they differ from this README, the numbers here (taken from the notebook outputs) are the accurate ones.
+
 **Modeling choices (also in the slides, checked against the notebooks)**
 
 - **LDA:** `CountVectorizer` with 8,000 features, `min_df=30`, `max_df=0.85`; two rounds of stopword removal (generic AI terms first, noise sources second). K was scanned from 10 to 20 on coherence (c_v) and perplexity. I chose K = 12 because going to K = 20 improves coherence by only about 1% while fragmenting the topics.
