@@ -88,7 +88,7 @@ Average over all AI-impact sentences predicted by the model. Net sentiment = ave
 
 [**Slides (PDF)**](docs/presentation.pdf): the deck I presented for this project, covering the data pipeline, topic model, entity extraction, the RoBERTa sentiment model, answers to the three research questions, limitations and future work.
 
-> Some figures on the slides are rounded or approximate. Where they differ from this README, the numbers here (taken from the notebook outputs) are the accurate ones.
+> All numbers in this README come directly from the notebook outputs and the saved predictions. The slides summarise the same work with rounded figures.
 
 **Modeling choices (also in the slides, checked against the notebooks)**
 
